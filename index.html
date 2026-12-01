@@ -295,15 +295,6 @@ section.page.editing .idea,section.page.editing .eq,section.page.editing .ex,sec
   details{display:block} details>*{display:block} .sim{display:none}
 }
 </style>
-<style>.derive{position:relative;border:2px solid var(--navy);border-radius:16px;background:linear-gradient(180deg,#eef3fc 0,#fff 140px);padding:18px 22px 10px;margin:28px 0;box-shadow:0 4px 18px #0b1f3a14}
-.derive>.dtag{position:absolute;top:-13px;left:18px;background:var(--navy);color:#fff;font:700 12px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
-.derive>h2{margin-top:6px}
-.dstep{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
-.dstep>.dn{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:4px}
-.dstep>p{margin:.2em 0}
-.dnote{font-size:14.5px;color:var(--muted)}
-.derive .ill-box{margin:18px 0!important}
-</style>
 </head>
 <body>
 <header class="topbar">
@@ -1166,49 +1157,28 @@ window.COURSE = {
   <p><b>Meaning.</b> The left side is the up or down acceleration of a bit of rope. The right side is how curved the rope is there. A bit of rope at a crest is bent downwards, so it is pulled down. A bit in a trough is bent upwards, so it is pulled up. Every travelling wave $f(x\mp vt)$ obeys this same equation.</p>
   <div class="ill" data-ill="tw_waveeq"></div>
 
-  <div class="derive" id="pw-derivation">
-  <div class="dtag">Derivation 1</div>
   <h2>Equation of a progressive wave</h2>
-  <p>The simplest wave is one where every particle of the medium does <b>simple harmonic motion</b> as the wave passes. It is called a <b>simple harmonic wave</b>. We will find one equation that gives the displacement of <b>every</b> particle at <b>every</b> time.</p>
-  <div class="dstep"><span class="dn">1</span><p><b>Start with one particle.</b> Let particle O be at $x=0$. It vibrates with SHM, so its displacement is $$y_O=A\sin\omega t \qquad (1)$$ where $A$ is the amplitude and $\omega$ is the angular frequency.</p></div>
-  <div class="dstep"><span class="dn">2</span><p><b>The wave needs time to travel.</b> Take a particle P a distance $x$ to the right of O. The wave moves to the right with speed $v$, so it reaches P a time $\dfrac{x}{v}$ later. P then does exactly what O did, only later. So P is <b>behind</b> O in phase, $$y_P=A\sin(\omega t-\phi) \qquad (2)$$ where $\phi$ is the phase difference between O and P.</p></div>
-  <div class="dstep"><span class="dn">3</span><p><b>Turn the distance into a phase.</b> One wavelength $\lambda$ of path difference is one full cycle, a phase difference of $2\pi$. So a path difference $x$ gives a phase difference $$\phi=\frac{2\pi}{\lambda}\,x \qquad (3)$$</p></div>
-  <div class="dstep"><span class="dn">4</span><p><b>Put (3) into (2).</b> $$y=A\sin\left(\omega t-\frac{2\pi}{\lambda}x\right) \qquad (4)$$ Now use $\omega=2\pi f=\dfrac{2\pi}{T}$ and $v=f\lambda$, so $\omega=\dfrac{2\pi v}{\lambda}$. $$y=A\sin\left(\frac{2\pi}{T}t-\frac{2\pi}{\lambda}x\right)=A\sin 2\pi\left(\frac{t}{T}-\frac{x}{\lambda}\right) \qquad (5)$$ $$\boxed{y=A\sin\frac{2\pi}{\lambda}(vt-x)} \qquad (6)$$ This is the equation of a progressive wave moving to the <b>right</b> (+x direction).</p></div>
-  <div class="dstep"><span class="dn">5</span><p><b>A particle on the left.</b> For a particle a distance $x$ to the <b>left</b> of O, the wave reaches it <b>before</b> O, so it is <b>ahead</b> in phase and the sign of $x$ changes, $$y=A\sin\frac{2\pi}{\lambda}(vt+x) \qquad (7)$$</p></div>
-  <p>Click through the steps below. Each step of the simulation matches one step above.</p>
-  <div class="ill" data-ill="pw_derive"></div>
-  <p class="dnote">Same wave, different looks. With $k=\dfrac{2\pi}{\lambda}$ and $\omega=kv$, equation (6) is $y=A\sin(\omega t-kx)$, and $A\sin(kx-\omega t)$ is the same wave turned upside down. All of them move to the right.</p>
-</div>
-
-<div class="derive" id="pw-wave-eq">
-  <div class="dtag">Derivation 2</div>
+  <p>The simplest wave is one where every particle of the medium does <b>simple harmonic motion</b> as the wave passes. It is called a <b>simple harmonic wave</b>. We want one equation that gives the displacement of every particle at every time.</p>
+  <h3>Step 1. Start with one particle</h3>
+  <p>Let particle O be at $x=0$. It vibrates with SHM, so its displacement is $$y_O=A\sin\omega t \qquad (1)$$ where $A$ is the amplitude and $\omega$ is the angular frequency.</p>
+  <div class="ill" data-ill="pw_step1"></div>
+  <h3>Step 2. The wave needs time to travel</h3>
+  <p>Take a particle P a distance $x$ to the right of O. The wave moves to the right with speed $v$, so it reaches P a time $\dfrac{x}{v}$ later. P then does exactly what O did, only later. So P is behind O in phase, $$y_P=A\sin(\omega t-\phi) \qquad (2)$$ where $\phi$ is the phase difference between O and P.</p>
+  <div class="ill" data-ill="pw_step2"></div>
+  <h3>Step 3. Turn the distance into a phase</h3>
+  <p>A path difference of one wavelength $\lambda$ is one full cycle, a phase difference of $2\pi$. So a path difference $x$ gives a phase difference $$\phi=\frac{2\pi}{\lambda}\,x \qquad (3)$$</p>
+  <div class="ill" data-ill="pw_step3"></div>
+  <h3>Step 4. The equation</h3>
+  <p>Put (3) into (2), $$y=A\sin\left(\omega t-\frac{2\pi}{\lambda}x\right) \qquad (4)$$ Now use $\omega=\dfrac{2\pi}{T}$ and $v=f\lambda=\dfrac{\lambda}{T}$, so $\omega=\dfrac{2\pi v}{\lambda}$, $$y=A\sin 2\pi\left(\frac{t}{T}-\frac{x}{\lambda}\right) \qquad (5)$$ $$y=A\sin\frac{2\pi}{\lambda}(vt-x) \qquad (6)$$ This is the equation of a progressive wave moving to the right (+x direction).</p>
+  <div class="ill" data-ill="pw_step4"></div>
+  <h3>Step 5. A particle on the left</h3>
+  <p>For a particle a distance $x$ to the left of O, the wave reaches it before it reaches O. So it is ahead in phase and the sign of $x$ changes, $$y=A\sin\frac{2\pi}{\lambda}(vt+x) \qquad (7)$$</p>
+  <div class="ill" data-ill="pw_step5"></div>
   <h2>Differential equation of wave motion</h2>
-  <p>We start from the wave equation (6), $$y=A\sin\frac{2\pi}{\lambda}(vt-x) \qquad (1)$$ The displacement $y$ depends on both position $x$ and time $t$, so we differentiate with respect to one while keeping the other fixed. (Many books write $d$ here. We write $\partial$ to remind us that the other variable is held fixed.)</p>
-  <div class="dstep"><span class="dn">1</span><p><b>Slope of the rope.</b> Differentiate (1) with respect to $x$, $$\frac{\partial y}{\partial x}=-\frac{2\pi A}{\lambda}\cos\frac{2\pi}{\lambda}(vt-x) \qquad (2)$$ This is the slope of the displacement curve, also called the <b>strain</b>.</p></div>
-  <div class="dstep"><span class="dn">2</span><p><b>Velocity of a particle.</b> Velocity is the rate of change of displacement with time, so differentiate (1) with respect to $t$, $$\frac{\partial y}{\partial t}=\frac{2\pi A v}{\lambda}\cos\frac{2\pi}{\lambda}(vt-x) \qquad (3)$$</p></div>
-  <div class="dstep"><span class="dn">3</span><p><b>Compare (2) and (3).</b> They differ only by the factor $-v$, $$\frac{\partial y}{\partial t}=-v\,\frac{\partial y}{\partial x} \qquad (4)$$ Particle velocity $=$ $-$(wave velocity) $\times$ (slope of the displacement curve).</p></div>
-  <div class="ill" data-ill="pw_slope"></div>
-  <div class="dstep"><span class="dn">4</span><p><b>Differentiate once more.</b> Differentiating (2) with respect to $x$ and (3) with respect to $t$, $$\frac{\partial^2 y}{\partial x^2}=-\frac{4\pi^2A}{\lambda^2}\sin\frac{2\pi}{\lambda}(vt-x) \qquad (5)$$ $$\frac{\partial^2 y}{\partial t^2}=-\frac{4\pi^2v^2A}{\lambda^2}\sin\frac{2\pi}{\lambda}(vt-x) \qquad (6)$$</p></div>
-  <div class="dstep"><span class="dn">5</span><p><b>Compare (5) and (6).</b> The right side of (6) is exactly $v^2$ times the right side of (5), $$\boxed{\frac{\partial^2 y}{\partial t^2}=v^2\,\frac{\partial^2 y}{\partial x^2}} \qquad (7)$$ Equation (7) is the <b>differential equation of wave motion</b>. The left side is the acceleration of a particle, the right side is $v^2$ times how curved the rope is there.</p></div>
-  <div class="ill" data-ill="tw_waveeq"></div>
-</div>
-
-<div class="derive" id="pw-examples">
-  <div class="dtag">Examples</div>
-  <h2>Example problems on the wave equation</h2>
-  <p>The trick in every problem is the same. Rewrite the given equation so it looks like $y=A\sin(\omega t-kx)$ or $y=A\sin\dfrac{2\pi}{\lambda}(vt-x)$, then read off the numbers. Use the simulation to see each wave.</p>
-  <div class="ill" data-ill="pw_examples"></div>
-  <div class="ex" data-o="s"><div class="q"><span class="lbl">Example 1</span><p>The equation of a travelling wave is $y=4.0\sin\pi(0.10x-2t)$, with $x$, $y$ in cm and $t$ in s. Find (i) the wavelength, (ii) the speed and (iii) the frequency of an oscillating particle of the wave.</p></div>
-  <details><summary>Show solution</summary><div class="sol"><p>$$y=4.0\sin(0.10\pi x-2\pi t)$$ Compare with $A\sin(kx-\omega t)$, so $k=0.10\pi$ and $\omega=2\pi$.</p><p>(i) $\lambda=\dfrac{2\pi}{k}=\dfrac{2\pi}{0.10\pi}=20$ cm</p><p>(iii) $f=\dfrac{\omega}{2\pi}=\dfrac{2\pi}{2\pi}=1$ Hz</p><p>(ii) $v=f\lambda=1\times20=20$ cm/s</p></div></details></div>
-  <div class="ex" data-o="s"><div class="q"><span class="lbl">Example 2</span><p>When a simple harmonic wave travels through a medium, the displacement of a particle in cm at any instant is $y=10\sin\dfrac{2\pi}{100}(36000t-20x)$. Calculate the amplitude, wave velocity, wavelength, frequency and period of the oscillating particle.</p></div>
-  <details><summary>Show solution</summary><div class="sol"><p>Take 20 out of the bracket so the number in front of $x$ is 1, $$y=10\sin\frac{2\pi\times20}{100}(1800t-x)=10\sin\frac{2\pi}{5}(1800t-x)$$ Compare with $y=A\sin\dfrac{2\pi}{\lambda}(vt-x)$.</p><p>Amplitude $A=10$ cm</p><p>Wavelength $\lambda=5$ cm</p><p>Wave velocity $v=1800$ cm/s $=18$ m/s</p><p>Frequency $f=\dfrac{v}{\lambda}=\dfrac{1800}{5}=360$ Hz</p><p>Period $T=\dfrac{1}{f}=\dfrac{1}{360}=2.78\times10^{-3}$ s</p></div></details></div>
-  <div class="ex" data-o="s"><div class="q"><span class="lbl">Example 3</span><p>The equation of a travelling wave is $y=4.0\sin2\pi(0.10x-t)$ in SI units. Find (i) the amplitude, (ii) the wavelength, (iii) the speed and (iv) the frequency of the wave.</p></div>
-  <details><summary>Show solution</summary><div class="sol"><p>$$y=4.0\sin(0.20\pi x-2\pi t)$$ so $A=4.0$, $k=0.20\pi$ and $\omega=2\pi$.</p><p>(i) $A=4.0$ m</p><p>(ii) $\lambda=\dfrac{2\pi}{k}=\dfrac{2\pi}{0.20\pi}=10$ m</p><p>(iv) $f=\dfrac{\omega}{2\pi}=1$ Hz</p><p>(iii) $v=f\lambda=1\times10=10$ m/s</p></div></details></div>
-  <div class="ex" data-o="s"><div class="q"><span class="lbl">Example 4</span><p>When a simple harmonic wave travels through a medium, the displacement of a particle at any time is $y=5.0\sin(360t-0.15x)$ in SI units. Calculate (i) the amplitude of the vibrating particle, (ii) the wave velocity, (iii) the wavelength, (iv) the frequency and (v) the time period.</p></div>
-  <details><summary>Show solution</summary><div class="sol"><p>Compare with $y=A\sin(\omega t-kx)$, so $A=5.0$, $\omega=360$ rad/s and $k=0.15$ rad/m.</p><p>(i) $A=5.0$ m</p><p>(ii) $v=\dfrac{\omega}{k}=\dfrac{360}{0.15}=2400$ m/s</p><p>(iii) $\lambda=\dfrac{2\pi}{k}=\dfrac{2\pi}{0.15}=41.9$ m</p><p>(iv) $f=\dfrac{\omega}{2\pi}=\dfrac{360}{2\pi}=57.3$ Hz</p><p>(v) $T=\dfrac{1}{f}=\dfrac{2\pi}{360}=0.0175$ s</p></div></details></div>
-</div>
-
-  <h2>Phase and phase velocity</h2>
+  <p>We start from the wave equation, $$y=A\sin\frac{2\pi}{\lambda}(vt-x) \qquad (1)$$ Differentiating (1) with respect to $x$, $$\frac{dy}{dx}=-\frac{2\pi A}{\lambda}\cos\frac{2\pi}{\lambda}(vt-x) \qquad (2)$$ The velocity of a particle is the rate of change of its displacement with time, so we differentiate (1) with respect to $t$, $$\frac{dy}{dt}=\frac{2\pi A v}{\lambda}\cos\frac{2\pi}{\lambda}(vt-x) \qquad (3)$$ Comparing (2) and (3), $$\frac{dy}{dt}=-v\,\frac{dy}{dx} \qquad (4)$$ Particle velocity $=$ $-$(wave velocity) $\times$ (slope of the displacement curve, or strain).</p>
+  <p>Differentiating (2) with respect to $x$, $$\frac{d^2y}{dx^2}=-\frac{4\pi^2A}{\lambda^2}\sin\frac{2\pi}{\lambda}(vt-x) \qquad (5)$$ Differentiating (3) with respect to $t$, $$\frac{d^2y}{dt^2}=-\frac{4\pi^2v^2A}{\lambda^2}\sin\frac{2\pi}{\lambda}(vt-x) \qquad (6)$$ Comparing (5) and (6), $$\frac{d^2y}{dt^2}=v^2\,\frac{d^2y}{dx^2} \qquad (7)$$ Equation (7) is the differential equation of wave motion.</p>
+  
+<h2>Phase and phase velocity</h2>
   <p>The quantity inside the sine, $\varphi=kx-\omega t$, is the <b>phase</b>. It tells each particle where it is in its cycle. A crest is any point where $\sin\varphi=1$, for example where $\varphi=\pi/2$.</p>
   <p>Follow one crest. Its phase never changes, so</p>
   <p>$$kx-\omega t=\text{constant}$$</p>
@@ -1264,6 +1234,12 @@ window.COURSE = {
   <details><summary>Show solution</summary><div class="sol"><p>Compare with $A\sin\frac{2\pi}\lambda(vt-x)$. $A=10$ cm, $\lambda=100$ cm, $v=36000$ cm/s $=360$ m/s. $f=v/\lambda=360$ Hz and $T=1/360$ s $=2.78$ ms.</p></div></details></div>
   <div class="ex" data-o="s"><div class="q"><span class="lbl">Example 3</span><p>A wave of amplitude 8 units travels along +x. At some instant the particle at 10 cm has displacement +6 units and the particle at 25 cm has +4 units. Find the wavelength.</p></div>
   <details><summary>Show solution</summary><div class="sol"><p>$y=8\sin(\omega t-2\pi x/\lambda)$. The phases are $\sin^{-1}(6/8)=0.848$ rad and $\sin^{-1}(4/8)=0.524$ rad. Their difference $0.325$ rad equals $2\pi(15\text{ cm})/\lambda$, so $\lambda=290$ cm $\approx2.9$ m.</p></div></details></div>
+  <div class="ex" data-o="s"><div class="q"><span class="lbl">Example 4</span><p>When a simple harmonic wave travels through a medium, the displacement of a particle in cm at any instant is $y=10\sin\dfrac{2\pi}{100}(36000t-20x)$. Calculate the amplitude, wave velocity, wavelength, frequency and period of the oscillating particle.</p></div>
+  <details><summary>Show solution</summary><div class="sol"><p>Take 20 out of the bracket so the number in front of $x$ is 1, $$y=10\sin\frac{2\pi\times20}{100}(1800t-x)=10\sin\frac{2\pi}{5}(1800t-x)$$ Compare with $y=A\sin\dfrac{2\pi}{\lambda}(vt-x)$. Amplitude $A=10$ cm, wavelength $\lambda=5$ cm, wave velocity $v=1800$ cm/s $=18$ m/s, frequency $f=\dfrac{v}{\lambda}=\dfrac{1800}{5}=360$ Hz, period $T=\dfrac{1}{f}=\dfrac{1}{360}=2.78\times10^{-3}$ s.</p></div></details></div>
+  <div class="ex" data-o="s"><div class="q"><span class="lbl">Example 5</span><p>The equation of a travelling wave is $y=4.0\sin2\pi(0.10x-t)$ in SI units. Find (i) the amplitude, (ii) the wavelength, (iii) the speed and (iv) the frequency of the wave.</p></div>
+  <details><summary>Show solution</summary><div class="sol"><p>$y=4.0\sin(0.20\pi x-2\pi t)$, so $A=4.0$ m, $k=0.20\pi$ and $\omega=2\pi$. (i) $A=4.0$ m. (ii) $\lambda=\dfrac{2\pi}{k}=\dfrac{2\pi}{0.20\pi}=10$ m. (iv) $f=\dfrac{\omega}{2\pi}=1$ Hz. (iii) $v=f\lambda=1\times10=10$ m/s.</p></div></details></div>
+  <div class="ex" data-o="s"><div class="q"><span class="lbl">Example 6</span><p>When a simple harmonic wave travels through a medium, the displacement of a particle at any time is $y=5.0\sin(360t-0.15x)$ in SI units. Calculate (i) the amplitude of the vibrating particle, (ii) the wave velocity, (iii) the wavelength, (iv) the frequency and (v) the time period.</p></div>
+  <details><summary>Show solution</summary><div class="sol"><p>Compare with $y=A\sin(\omega t-kx)$, so $A=5.0$, $\omega=360$ rad/s and $k=0.15$ rad/m. (i) $A=5.0$ m. (ii) $v=\dfrac{\omega}{k}=\dfrac{360}{0.15}=2400$ m/s. (iii) $\lambda=\dfrac{2\pi}{k}=\dfrac{2\pi}{0.15}=41.9$ m. (iv) $f=\dfrac{\omega}{2\pi}=\dfrac{360}{2\pi}=57.3$ Hz. (v) $T=\dfrac{1}{f}=0.0175$ s.</p></div></details></div>
   <h2>Practice</h2>
   <ol class="prac">
     <li data-o="s">For $y=5.0\sin\pi(360t-0.15x)$ (cm, s) find the amplitude, wave velocity, wavelength, frequency and period. <details class="ans"><summary>Answer</summary><span>5 cm, 24 m/s, 13.3 cm, 180 Hz, 5.56 ms</span></details></li>
@@ -1889,18 +1865,18 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
   }
   const STEPS = ['1. O vibrates', '2. Wave reaches P', '3. P copies O, later', '4. Distance → phase', '5. The equation', '6. A particle on the left'];
 
-  def('pw_derive', {
-    title: 'Deriving y = A sin(2π/λ)(vt − x), one step at a time',
+  const mk = (id, step, title, caption) => def(id, {
+    title,
     aspect: 0.86,
-    caption: 'Click through the six steps. O is the particle at x = 0. P is a particle a distance x to its right. Each step adds one idea. The graphs at the bottom show how O and P move in time, so you can see P doing exactly what O did, only later. Change the wavelength, the speed or the distance x of P and watch the phase difference φ = 2πx/λ change.',
+    caption,
     controls: [
-      { k: 'step', l: 'Step', opts: STEPS, v: 0 },
       { k: 'A', l: 'Amplitude A', min: 0.3, max: 1, step: 0.05, v: 0.8, u: 'cm', d: 2 },
       { k: 'lam', l: 'Wavelength λ', min: 2, max: 8, step: 0.1, v: 4, u: 'cm', d: 1 },
       { k: 'v', l: 'Wave speed v', min: 0.5, max: 3, step: 0.1, v: 1.6, u: 'cm/s', d: 1 },
       { k: 'x', l: 'Distance of P from O, x', min: 0.5, max: 8, step: 0.1, v: 3, u: 'cm', d: 1 },
     ],
     draw(g, p, t, dt, st) {
+      p = Object.assign({}, p, { step });
       const { W, H } = g; g.clear('#0a1019');
       if (st.s !== p.step) { st.s = p.step; st.T = 0; st.h = []; }
       st.T += dt; const T = st.T, s = p.step, lam = p.lam, v = p.v, f = v / lam, w = TAU * f, k = TAU / lam, A = p.A;
@@ -1927,7 +1903,7 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
         if (s === 3) { const x1 = 2 - lam / 4 + Math.ceil((w * T) / TAU) * 0; const c0 = ((w * T / k) % lam) + lam / 4 - lam; // a crest position
           let xc = (w * T - Math.PI / 2) / k; xc = ((xc % lam) + lam) % lam; if (xc + lam > 13) xc -= lam;
           g.arrow(P.X(xc), P.Y(1.2), P.X(xc + lam), P.Y(1.2), C.gold, 1.5, 7); g.arrow(P.X(xc + lam), P.Y(1.2), P.X(xc), P.Y(1.2), C.gold, 1.5, 7); g.font(12, 800); g.text('λ  ↔  2π', P.X(xc + lam / 2) - 22, P.Y(1.2) - 6, C.gold); }
-        if (s === 1) { g.font(11, 600); g.text(v * T < p.x ? 'P is still at rest' : 'the wave reached P after t = x/v = ' + dtP.toFixed(2) + ' s', P.X(p.x) + 12, P.Y(0.5), C.teal); }
+        if (s === 1) { g.font(11, 600); g.text(v * T < p.x ? 'P is still at rest' : 'the wave reached P after t = x/v = ' + dtP.toFixed(2) + ' s', P.X(p.x) + 12, P.Y(-0.7), C.teal); }
       });
       // time graphs
       if (dt > 0) { st.h.push([T, A * Math.sin(w * T), y(xP)]); if (st.h.length > 700) st.h.shift(); }
@@ -1936,7 +1912,7 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
       const Q = g.panel(40, gy, gw, gh, ta, tb, -1.3, 1.3);
       Q.frame('time t (s) →', s === 0 ? 'y of O' : 'y of O (red) and ' + (left ? 'P′' : 'P') + ' (green)', { nx: 4, ny: 2 });
       Q.clip(() => { g.line(st.h.map(q => [Q.X(q[0]), Q.Y(q[1])]), C.red, 2.2); if (s >= 1) g.line(st.h.map(q => [Q.X(q[0]), Q.Y(q[2])]), C.teal, 2.2);
-        if (s === 2 || s === 4 || s === 5) { // show the time shift between matching crests
+        if (s === 1 || s === 2 || s === 4 || s === 5) { // show the time shift between matching crests
           const tO = (Math.floor(T * f - 0.25) + 0.25) / f, tP = tO + (left ? -dtP : dtP);
           if (tO > ta && tP > ta && tO < tb && tP < tb) { g.arrow(Q.X(tO), Q.Y(-1.12), Q.X(tP), Q.Y(-1.12), C.gold, 1.6, 7); g.font(11, 700); g.text(left ? 'P′ is earlier by x/v' : 'P is later by x/v', Math.max(Q.X(tO), Q.X(tP)) + 6, Q.Y(-1.12) + 4, C.gold); } } });
       // equation box for this step
@@ -1952,77 +1928,12 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
       return [['Frequency f = v/λ', fmt(f, 3) + ' Hz'], ['Angular frequency ω = 2πf', fmt(w, 3) + ' rad/s'], ['Time for the wave to reach P, x/v', fmt(dtP, 2) + ' s'], ['Phase difference φ = 2πx/λ', fmt(phi, 3) + ' rad  (' + (phi * 180 / Math.PI).toFixed(0) + '°)']];
     },
   });
+  mk('pw_step1', 0, 'Step 1. O vibrates with SHM', 'Only particle O moves. Its graph against time is a sine curve, y = A sin ωt. Change the amplitude A or the frequency (through λ and v) and watch the graph.');
+  mk('pw_step2', 1, 'Step 2. The wave reaches P after a time x/v, then P copies O', 'The dashed line is the front of the wave moving out from O at speed v. P stays at rest until the front arrives after a time x/v. After that P moves exactly like O, only later. In the time graph the green curve (P) is the red curve (O) shifted by x/v. Move P further away and the delay grows.');
+  mk('pw_step3', 3, 'Step 3. Turn the distance x into a phase φ', 'One wavelength λ (gold arrow) is one full cycle, a phase of 2π. So a distance x is a phase φ = 2πx/λ. The box shows φ for the present x and λ. Set x equal to λ and φ becomes 2π (360°), so P moves in step with O. Set x = λ/2 and φ = π (180°), so P moves opposite to O.');
+  mk('pw_step4', 4, 'Step 4. The equation of the progressive wave', 'Putting φ = 2πx/λ into y = A sin(ωt − φ) gives one equation for every particle, y = A sin(2π/λ)(vt − x). The whole rope follows it, and P (green) lags O (red) by x/v in time.');
+  mk('pw_step5', 5, 'Step 5. A particle on the left of O', 'Now P′ is a distance x to the LEFT of O. The wave reaches P′ before it reaches O, so P′ is ahead in phase. In the time graph the green curve now comes before the red one. So the sign of x changes, y = A sin(2π/λ)(vt + x).');
 
-  def('pw_slope', {
-    title: 'Particle velocity = −(wave velocity) × slope',
-    aspect: 0.8,
-    caption: 'The wave y = A sin(2π/λ)(vt − x) moves to the right. The green line is the slope dy/dx of the rope at the probe. The gold arrow is the up or down velocity dy/dt of that bit of rope. Where the rope slopes down to the right the particle moves up, where it slopes up the particle moves down, and where it is flat (a crest or trough) the particle stops for an instant. The lower graph shows dy/dt and −v dy/dx along the whole rope. They lie exactly on top of each other.',
-    controls: [
-      { k: 'A', l: 'Amplitude A', min: 0.3, max: 1, step: 0.05, v: 0.8, u: 'm', d: 2 },
-      { k: 'lam', l: 'Wavelength λ', min: 2, max: 8, step: 0.1, v: 5, u: 'm', d: 1 },
-      { k: 'v', l: 'Wave speed v', min: 0.3, max: 3, step: 0.1, v: 1, u: 'm/s', d: 1 },
-      { k: 'xp', l: 'Probe position x', min: 0, max: 12, step: 0.05, v: 4, u: 'm', d: 2 },
-      { k: 'run', l: 'Motion', opts: ['Running', 'Paused'], v: 0 },
-    ],
-    draw(g, p, t, dt, st) {
-      const { W, H } = g; g.clear('#0a1019');
-      if (!p.run) st.T = (st.T || 0) + dt; const T = st.T || 0, K = TAU / p.lam, A = p.A, v = p.v;
-      const y = x => A * Math.sin(K * (v * T - x)), dydx = x => -A * K * Math.cos(K * (v * T - x)), dydt = x => A * K * v * Math.cos(K * (v * T - x));
-      const h1 = H * 0.5, P = g.panel(44, 16, W - 64, h1, 0, 12, -1.3, 1.3);
-      P.frame('x (m) →', 'y', { nx: 6, ny: 2 });
-      P.clip(() => {
-        const pts = []; for (let i = 0; i <= 500; i++) { const x = 12 * i / 500; pts.push([P.X(x), P.Y(y(x))]); } g.line(pts, '#6aa8ff', 3);
-        const x0 = p.xp, y0 = y(x0), m = dydx(x0), d = 1.4;
-        g.line([[P.X(x0 - d), P.Y(y0 - m * d)], [P.X(x0 + d), P.Y(y0 + m * d)]], C.teal, 2.5);
-        const u = dydt(x0), sc = 0.9 / Math.max(A * K * v, 0.2);
-        if (Math.abs(u) > 0.01) g.arrow(P.X(x0), P.Y(y0), P.X(x0), P.Y(y0 + u * sc), C.gold, 3, 9);
-        g.circle(P.X(x0), P.Y(y0), 7, C.red, '#fff', 1.8);
-        g.arrow(P.X(9.5), P.Y(1.15), P.X(11.3), P.Y(1.15), '#ffffff', 2, 8); g.font(12, 700); g.text('wave moves →', P.X(9.5) - 92, P.Y(1.15) + 4, ink);
-      });
-      g.font(12, 700); g.text('green = slope dy/dx', 52, h1 + 34, C.teal); g.text('gold = particle velocity dy/dt', 200, h1 + 34, C.gold);
-      const mx = A * K * v * 1.3 + 0.05, Q = g.panel(44, h1 + 50, W - 64, H - h1 - 74, 0, 12, -mx, mx);
-      Q.frame('x (m) →', 'dy/dt (gold) and −v·dy/dx (blue dashed)', { nx: 6, ny: 2 });
-      Q.clip(() => { const a = [], b = []; for (let i = 0; i <= 400; i++) { const x = 12 * i / 400; a.push([Q.X(x), Q.Y(dydt(x))]); b.push([Q.X(x), Q.Y(-v * dydx(x))]); } g.line(a, C.gold, 4); g.line(b, '#6aa8ff', 2, [7, 5]); g.seg(Q.X(p.xp), Q.Y(-mx), Q.X(p.xp), Q.Y(mx), C.red, 1, [4, 3]); });
-      return [['Slope dy/dx at the probe', fmt(dydx(p.xp), 3)], ['Particle velocity dy/dt', fmt(dydt(p.xp), 3) + ' m/s'], ['−v × dy/dx', fmt(-v * dydx(p.xp), 3) + ' m/s  (equal)'], ['Largest particle speed 2πAv/λ', fmt(A * K * v, 3) + ' m/s']];
-    },
-  });
-
-  const EX = [
-    { n: 'Example 1.  y = 4.0 sin π(0.10x − 2t)', A: 4, k: 0.1 * Math.PI, w: 2 * Math.PI, s: -1, ux: 'cm', ut: 's', note: '' },
-    { n: 'Example 2.  y = 10 sin (2π/100)(36000t − 20x)', A: 10, k: 2 * Math.PI * 20 / 100, w: 2 * Math.PI * 36000 / 100, s: 1, ux: 'cm', ut: 's', note: 'slowed down 720 times so you can see it' },
-    { n: 'Example 3.  y = 4.0 sin 2π(0.10x − t)', A: 4, k: 2 * Math.PI * 0.10, w: 2 * Math.PI, s: -1, ux: 'm', ut: 's', note: '' },
-    { n: 'Example 4.  y = 5.0 sin(360t − 0.15x)', A: 5, k: 0.15, w: 360, s: 1, ux: 'm', ut: 's', note: 'slowed down so you can see it' },
-  ];
-  def('pw_examples', {
-    title: 'See the example waves',
-    aspect: 0.62,
-    caption: 'Pick an example. The wave is drawn from its own equation, with one wavelength marked and a dot riding a crest. The readouts are the answers found by comparing the equation with y = A sin(ωt − kx) = A sin (2π/λ)(vt − x). Fast waves are slowed down so the motion can be seen, the numbers are the real ones.',
-    controls: [{ k: 'e', l: 'Example', opts: EX.map(e => e.n.split('.')[0]), v: 0 }],
-    draw(g, p, t, dt, st) {
-      const { W, H } = g; g.clear('#0a1019');
-      const e = EX[p.e], lam = TAU / e.k, f = e.w / TAU, v = e.w / e.k;
-      const slow = f > 2 ? f / 0.5 : 1; st.T = (st.T || 0) + dt / slow; const T = st.T;
-      const X1 = 2.5 * lam, y = x => e.A * Math.sin(e.s * (e.w * T) - e.s * e.k * x) * (e.s > 0 ? 1 : -1);
-      // e.s = +1 means sin(ωt − kx), e.s = −1 means sin(kx − ωt)
-      const Y = x => e.s > 0 ? e.A * Math.sin(e.w * T - e.k * x) : e.A * Math.sin(e.k * x - e.w * T);
-      g.font(15, 800); g.text(e.n.replace('Example ' + (p.e + 1) + '.  ', ''), 50, 26, '#ffffff');
-      if (e.note) { g.font(11, 600); g.text(e.note, W - 20, 26, grey, 'right'); }
-      const P = g.panel(50, 40, W - 70, H - 72, 0, X1, -e.A * 1.45, e.A * 1.45);
-      P.frame('x (' + e.ux + ') →', 'y (' + e.ux + ')', { nx: 5, ny: 2 });
-      P.clip(() => {
-        const pts = []; for (let i = 0; i <= 500; i++) { const x = X1 * i / 500; pts.push([P.X(x), P.Y(Y(x))]); } g.line(pts, '#6aa8ff', 3);
-        let xc = ((e.w * T + Math.PI / 2 * (e.s > 0 ? -1 : 1)) / e.k); xc = ((xc % lam) + lam) % lam; // a crest
-        if (e.s > 0) { xc = ((e.w * T - Math.PI / 2) / e.k); xc = ((xc % lam) + lam) % lam; }
-        g.circle(P.X(xc), P.Y(e.A), 7, C.teal, '#fff', 1.6);
-        const x1 = lam * 0.25 + ((xc % lam) > lam * 0.5 ? 0 : 0); const a = xc + (xc + lam < X1 ? 0 : -lam);
-        g.arrow(P.X(a), P.Y(-e.A * 1.25), P.X(a + lam), P.Y(-e.A * 1.25), C.gold, 1.5, 7); g.arrow(P.X(a + lam), P.Y(-e.A * 1.25), P.X(a), P.Y(-e.A * 1.25), C.gold, 1.5, 7);
-        g.font(12, 800); g.text('λ = ' + fmt(lam, 3) + ' ' + e.ux, P.X(a + lam / 2) - 30, P.Y(-e.A * 1.25) - 6, C.gold);
-        g.seg(P.X(X1 * 0.02), P.Y(0), P.X(X1 * 0.02), P.Y(e.A), ink, 1.5); g.text('A', P.X(X1 * 0.02) + 5, P.Y(e.A / 2), ink);
-        g.font(12, 700); g.text('moves → (+x)', P.X(X1) - 100, P.Y(e.A * 1.3), ink);
-      });
-      return [['Amplitude A', fmt(e.A, 3) + ' ' + e.ux], ['k (number in front of x)', fmt(e.k, 4) + ' rad/' + e.ux], ['ω (number in front of t)', fmt(e.w, 4) + ' rad/s'], ['Wavelength λ = 2π/k', fmt(lam, 4) + ' ' + e.ux], ['Frequency f = ω/2π', fmt(f, 4) + ' Hz'], ['Period T = 1/f', fmt(1 / f, 4) + ' s'], ['Wave speed v = ω/k = fλ', fmt(v, 4) + ' ' + e.ux + '/s']];
-    },
-  });
   if (document.readyState !== 'loading') try { ILL.mountAll(); } catch (e) {}
 })();
 </script>
