@@ -1164,7 +1164,8 @@ window.COURSE = {
   <div class="ill" data-ill="pw_step1"></div>
   <h3>Step 2. The wave needs time to travel</h3>
   <p>Take a particle P a distance $x$ to the right of O. The wave moves to the right with speed $v$, so it reaches P a time $\dfrac{x}{v}$ later. P then does exactly what O did, only later. So P is behind O in phase, $$y_P=A\sin(\omega t-\phi) \qquad (2)$$ where $\phi$ is the phase difference between O and P.</p>
-  <div class="ill" data-ill="pw_step2"></div>
+  <p>Think of the medium as a row of identical masses on springs, each joined to the next. Only O is pushed. Watch the push travel along the row. Each mass starts later than the one before it, and once it has started it repeats O's motion, always a fixed amount behind. That fixed amount is the phase lag $\phi$.</p>
+  <div class="ill" data-ill="pw_springs"></div>
   <h3>Step 3. Turn the distance into a phase</h3>
   <p>A path difference of one wavelength $\lambda$ is one full cycle, a phase difference of $2\pi$. So a path difference $x$ gives a phase difference $$\phi=\frac{2\pi}{\lambda}\,x \qquad (3)$$</p>
   <div class="ill" data-ill="pw_step3"></div>
@@ -1935,6 +1936,84 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
   mk('pw_step5', 5, 'Step 5. A particle on the left of O', 'Now P′ is a distance x to the LEFT of O. The wave reaches P′ before it reaches O, so P′ is ahead in phase. In the time graph the green curve now comes before the red one. So the sign of x changes, y = A sin(2π/λ)(vt + x).');
 
   if (document.readyState !== 'loading') try { ILL.mountAll(); } catch (e) {}
+})();
+
+/* Step 2 as a row of spring-mass oscillators. (c) PHY 2105 · Arafat Rahman, Lecturer, Institute of Natural Sciences, United International University */
+(function () {
+  if (!window.ILL) return;
+  const { def, C, fmt, TAU } = ILL;
+  const ink = '#e7eef7', grey = '#9aa7bd';
+  function spring(g, x, y1, y2, col) {
+    const n = 10, pts = [[x, y1], [x, y1 + 6]];
+    for (let i = 1; i < n; i++) pts.push([x + (i % 2 ? -7 : 7), y1 + 6 + (y2 - y1 - 12) * i / n]);
+    pts.push([x, y2 - 6], [x, y2]); g.line(pts, col, 1.6);
+  }
+  function dial(g, cx, cy, r, angs, label) {
+    g.circle(cx, cy, r, '#0f1b2e', '#3d5a8c', 1.5);
+    for (let i = 0; i < 12; i++) { const a = i * TAU / 12; g.seg(cx + (r - 5) * Math.cos(a), cy - (r - 5) * Math.sin(a), cx + r * Math.cos(a), cy - r * Math.sin(a), '#3d5a8c', 1); }
+    angs.forEach(([a, col]) => { g.arrow(cx, cy, cx + (r - 8) * Math.cos(a), cy - (r - 8) * Math.sin(a), col, 3, 8); });
+    g.circle(cx, cy, 3, ink); g.font(12, 800); g.text(label, cx, cy + r + 16, ink, 'center');
+  }
+  def('pw_springs', {
+    title: 'Step 2 with springs. Every mass copies O, a little later',
+    aspect: 0.86,
+    caption: 'A row of identical masses hangs on identical springs, 1 cm apart, joined so that each one pushes its neighbour. Press Reset and only O (red) is set moving. The disturbance passes from mass to mass at speed v, so each mass starts a little later than the one before it. P (green) starts a time x/v after O and then does exactly what O does, always behind. The dials show where each mass is in its cycle (its phase). The gap between the red and green hands is the phase lag φ = 2πx/λ. Put P one whole wavelength away and the hands line up again, put it half a wavelength away and they point opposite ways.',
+    controls: [
+      { k: 'x', l: 'Distance of P from O, x', min: 1, max: 12, step: 1, v: 3, u: 'cm', d: 0 },
+      { k: 'lam', l: 'Wavelength λ', min: 2, max: 12, step: 0.5, v: 4, u: 'cm', d: 1 },
+      { k: 'v', l: 'Wave speed v', min: 0.5, max: 3, step: 0.1, v: 1.6, u: 'cm/s', d: 1 },
+      { k: 'A', l: 'Amplitude A', min: 0.3, max: 1, step: 0.05, v: 0.8, u: 'cm', d: 2 },
+    ],
+    draw(g, p, t, dt, st) {
+      const { W, H } = g; g.clear('#0a1019');
+      st.T = (st.T || 0) + dt; const T = st.T, v = p.v, lam = p.lam, f = v / lam, w = TAU * f, k = TAU / lam, A = p.A;
+      const y = x => (T >= x / v ? A * Math.sin(w * (T - x / v)) : 0); // each mass starts when the wave reaches it
+      // ---- spring row ----
+      const L = 46, R = W - 30, top = 40, rest = 150, sc = 46, Xp = x => L + (R - L) * x / 12;
+      g.rect(L - 20, top - 10, R - L + 40, 10, '#46587a');
+      for (let i = 0; i < 40; i++) g.seg(L - 20 + i * (R - L + 40) / 40, top - 10, L - 26 + i * (R - L + 40) / 40, top - 18, '#46587a', 1);
+      g.seg(L - 20, rest + 20, R + 20, rest + 20, 'rgba(255,255,255,0.12)', 1, [4, 4]); g.font(10.5, 600); 
+      const wave = []; for (let i = 0; i <= 240; i++) { const x = 12 * i / 240; wave.push([Xp(x), rest + 20 - y(x) * sc]); }
+      g.line(wave, 'rgba(106,168,255,0.45)', 1.5, [5, 4]);
+      for (let i = 0; i <= 12; i++) {
+        const isO = i === 0, isP = i === Math.round(p.x), yy = rest - y(i) * sc, col = isO ? C.red : isP ? C.teal : '#5a6f93';
+        spring(g, Xp(i), top, yy, isO || isP ? col : '#7b8aa6');
+        g.rect(Xp(i) - 12, yy, 24, 40, col, '#ffffff', isO || isP ? 2 : 0.8);
+        if (isO || isP) { g.font(13, 800); g.text(isO ? 'O' : 'P', Xp(i), yy + 26, '#0a1019', 'center'); }
+      }
+      const fx = v * T; if (fx < 12.4) { g.seg(Xp(fx), top + 4, Xp(fx), rest + 70, C.gold, 1.5, [5, 4]); g.font(11, 700); g.text('wave front', Xp(fx) + 4, rest + 66, C.gold); }
+      g.arrow(Xp(0), rest + 82, Xp(Math.round(p.x)), rest + 82, ink, 1.3, 6); g.arrow(Xp(Math.round(p.x)), rest + 82, Xp(0), rest + 82, ink, 1.3, 6);
+      g.font(12, 700); g.text('x = ' + Math.round(p.x) + ' cm', (Xp(0) + Xp(Math.round(p.x))) / 2, rest + 78, ink, 'center');
+      // ---- phase dials ----
+      const xP = Math.round(p.x), started = T >= xP / v, aO = w * T - Math.PI / 2 + Math.PI / 2, aP = w * (T - xP / v);
+      const dy = rest + 150, r = 44;
+      dial(g, L + 50, dy, r, [[aO, C.red]], 'phase of O');
+      dial(g, L + 170, dy, r, started ? [[aP, C.teal]] : [], started ? 'phase of P' : 'P not started');
+      dial(g, L + 290, dy, r, started ? [[aO, C.red], [aP, C.teal]] : [[aO, C.red]], 'both together');
+      if (started) { // arc for the lag
+        const cx = L + 290, cy = dy; let a0 = aP, a1 = aO; let d = ((a1 - a0) % TAU + TAU) % TAU; const ctx = g.ctx;
+        ctx.save(); ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, r * 0.45, -a0, -(a0 + d), true); ctx.stroke(); ctx.restore();
+      }
+      const phi = (k * xP) % TAU;
+      g.font(12.5, 700);
+      const bx = L + 360, tx = [
+        ['Wave reaches P after x/v = ' + (xP / v).toFixed(2) + ' s', ink],
+        [started ? 'P started, it now copies O' : 'P waits at rest…', started ? C.teal : C.gold],
+        ['Lag φ = 2πx/λ = ' + (k * xP).toFixed(2) + ' rad', C.gold],
+        ['     = ' + (k * xP * 180 / Math.PI).toFixed(0) + '°  (' + (k * xP / TAU).toFixed(2) + ' of a cycle)', C.gold],
+        [Math.abs(phi) < 0.05 || Math.abs(phi - TAU) < 0.05 ? 'x = whole λ, P is IN step with O' : Math.abs(phi - Math.PI) < 0.05 ? 'x = λ/2, P is OPPOSITE to O' : '', ink],
+      ];
+      tx.forEach((l, i) => g.text(l[0], bx, dy - 34 + i * 20, l[1]));
+      // ---- time graph ----
+      if (!st.h) st.h = []; if (dt > 0) { st.h.push([T, y(0), y(xP)]); if (st.h.length > 800) st.h.shift(); }
+      const gy = dy + r + 34, tb = Math.max(4 / f, T), ta = Math.max(0, tb - 4 / f);
+      const Q = g.panel(L, gy, W - L - 30, H - gy - 24, ta, tb, -1.3, 1.3);
+      Q.frame('time t (s) →', 'O (red) and P (green)', { nx: 4, ny: 2 });
+      Q.clip(() => { g.line(st.h.map(q => [Q.X(q[0]), Q.Y(q[1] / A)]), C.red, 2.2); g.line(st.h.map(q => [Q.X(q[0]), Q.Y(q[2] / A)]), C.teal, 2.2);
+        if (started) { const tO = (Math.floor(T * f - 0.25) + 0.25) / f, tP = tO + xP / v; if (tO > ta && tP < tb) { g.arrow(Q.X(tO), Q.Y(1.12), Q.X(tP), Q.Y(1.12), C.gold, 1.6, 7); g.font(11, 700); g.text('delay x/v', Q.X(tP) + 6, Q.Y(1.12) + 4, C.gold); } } });
+      return [['Frequency f = v/λ', fmt(f, 3) + ' Hz'], ['Delay of P, x/v', fmt(xP / v, 2) + ' s'], ['Phase lag φ = 2πx/λ', fmt(k * xP, 3) + ' rad (' + (k * xP * 180 / Math.PI).toFixed(0) + '°)']];
+    },
+  });
 })();
 </script>
 <script>
