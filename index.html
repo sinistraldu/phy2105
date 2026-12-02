@@ -1957,16 +1957,18 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
   def('pw_springs', {
     title: 'Step 2 with springs. Every mass copies O, a little later',
     aspect: 0.78,
-    caption: 'A row of identical masses hangs on identical springs, 1 cm apart, joined so that each one pushes its neighbour. Press Reset and only O (red) is set moving. The disturbance passes from mass to mass at speed v, so each mass starts a little later than the one before it. P (green) starts a time x/v after O and then does exactly what O does, always behind. In the graph the green curve is the red curve shifted by the delay x/v, which is a phase lag φ = 2πx/λ. Put P one whole wavelength away and the two curves lie on top of each other again, put it half a wavelength away and they move opposite ways.',
+    caption: 'A row of identical masses hangs on identical springs, half a centimetre apart, joined so that each one pushes its neighbour. Choose "Start from rest" (or press Reset in that mode) and only O (red) is set moving. The disturbance passes from mass to mass at speed v, so each mass starts a little later than the one before it. P (green) starts a time x/v after O and then does exactly what O does, always behind. In the graph the green curve is the red curve shifted by the delay x/v, which is a phase lag φ = 2πx/λ. Put P one whole wavelength away and the two curves lie on top of each other again, put it half a wavelength away and they move opposite ways.',
     controls: [
       { k: 'x', l: 'Distance of P from O, x', min: 1, max: 12, step: 1, v: 3, u: 'cm', d: 0 },
       { k: 'lam', l: 'Wavelength λ', min: 2, max: 12, step: 0.5, v: 4, u: 'cm', d: 1 },
       { k: 'v', l: 'Wave speed v', min: 0.5, max: 3, step: 0.1, v: 1.6, u: 'cm/s', d: 1 },
       { k: 'A', l: 'Amplitude A', min: 0.3, max: 1, step: 0.05, v: 0.8, u: 'cm', d: 2 },
+      { k: 'mode', l: 'Show', opts: ['Wave already running', 'Start from rest (watch the delay)'], v: 0 },
     ],
     draw(g, p, t, dt, st) {
       const { W, H } = g; g.clear('#0a1019');
-      st.T = (st.T || 0) + dt; const T = st.T, v = p.v, lam = p.lam, f = v / lam, w = TAU * f, k = TAU / lam, A = p.A;
+      if (st.m !== p.mode) { st.m = p.mode; st.T = 0; st.h = []; }
+      st.T = (st.T || 0) + dt; const T = st.T + (p.mode ? 0 : 50 * p.lam / p.v), v = p.v, lam = p.lam, f = v / lam, w = TAU * f, k = TAU / lam, A = p.A;
       const y = x => (T >= x / v ? A * Math.sin(w * (T - x / v)) : 0); // each mass starts when the wave reaches it
       // ---- spring row ----
       const L = 46, R = W - 30, top = 40, rest = 150, sc = 46, Xp = x => L + (R - L) * x / 12;
@@ -1974,14 +1976,16 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
       for (let i = 0; i < 40; i++) g.seg(L - 20 + i * (R - L + 40) / 40, top - 10, L - 26 + i * (R - L + 40) / 40, top - 18, '#46587a', 1);
       g.seg(L - 20, rest + 20, R + 20, rest + 20, 'rgba(255,255,255,0.12)', 1, [4, 4]); g.font(10.5, 600); 
       const wave = []; for (let i = 0; i <= 240; i++) { const x = 12 * i / 240; wave.push([Xp(x), rest + 20 - y(x) * sc]); }
-      g.line(wave, 'rgba(106,168,255,0.45)', 1.5, [5, 4]);
-      for (let i = 0; i <= 12; i++) {
-        const isO = i === 0, isP = i === Math.round(p.x), yy = rest - y(i) * sc, col = isO ? C.red : isP ? C.teal : '#5a6f93';
-        spring(g, Xp(i), top, yy, isO || isP ? col : '#7b8aa6');
-        g.rect(Xp(i) - 12, yy, 24, 40, col, '#ffffff', isO || isP ? 2 : 0.8);
-        if (isO || isP) { g.font(13, 800); g.text(isO ? 'O' : 'P', Xp(i), yy + 26, '#0a1019', 'center'); }
+      g.line(wave, 'rgba(106,168,255,0.25)', 8);
+      g.line(wave, '#6aa8ff', 2.5);
+      for (let j = 0; j <= 24; j++) {
+        const i = j / 2, isO = j === 0, isP = j === 2 * Math.round(p.x), yy = rest + 20 - y(i) * sc, col = isO ? C.red : isP ? C.teal : '#5a6f93', hw = isO || isP ? 11 : 8;
+        spring(g, Xp(i), top, yy - 14, isO || isP ? col : '#7b8aa6');
+        g.rect(Xp(i) - hw, yy - 14, 2 * hw, 28, col, '#ffffff', isO || isP ? 2 : 0.8);
+        if (isO || isP) { g.font(12, 800); g.text(isO ? 'O' : 'P', Xp(i), yy + 5, '#0a1019', 'center'); }
       }
-      const fx = v * T; if (fx < 12.4) { g.seg(Xp(fx), top + 4, Xp(fx), rest + 70, C.gold, 1.5, [5, 4]); g.font(11, 700); g.text('wave front', Xp(fx) + 4, rest + 66, C.gold); }
+      g.line(wave, 'rgba(106,168,255,0.9)', 2);
+      const fx = v * T; if (p.mode && fx < 12.4) { g.seg(Xp(fx), top + 4, Xp(fx), rest + 70, C.gold, 1.5, [5, 4]); g.font(11, 700); g.text('wave front', Xp(fx) + 4, rest + 66, C.gold); }
       g.arrow(Xp(0), rest + 82, Xp(Math.round(p.x)), rest + 82, ink, 1.3, 6); g.arrow(Xp(Math.round(p.x)), rest + 82, Xp(0), rest + 82, ink, 1.3, 6);
       g.font(12, 700); g.text('x = ' + Math.round(p.x) + ' cm', (Xp(0) + Xp(Math.round(p.x))) / 2, rest + 78, ink, 'center');
       // ---- phase dials ----
@@ -1998,12 +2002,12 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
       ];
       tx.forEach((l, i) => g.text(l[0], bx + (i < 2 ? 0 : 330), dy - 30 + (i % 2) * 20 + (i === 4 ? 40 : 0) - (i === 4 ? 20 : 0), l[1]));
       // ---- time graph ----
-      if (!st.h) st.h = []; if (dt > 0) { st.h.push([T, y(0), y(xP)]); if (st.h.length > 800) st.h.shift(); }
-      const gy = dy + 34, tb = Math.max(4 / f, T), ta = Math.max(0, tb - 4 / f);
+      if (!st.h) st.h = []; if (dt > 0) { st.h.push([st.T, y(0), y(xP)]); if (st.h.length > 800) st.h.shift(); }
+      const gy = dy + 34, tb = Math.max(4 / f, st.T), ta = Math.max(0, tb - 4 / f);
       const Q = g.panel(L, gy, W - L - 30, H - gy - 24, ta, tb, -1.3, 1.3);
       Q.frame('time t (s) →', 'O (red) and P (green)', { nx: 4, ny: 2 });
       Q.clip(() => { g.line(st.h.map(q => [Q.X(q[0]), Q.Y(q[1] / A)]), C.red, 2.2); g.line(st.h.map(q => [Q.X(q[0]), Q.Y(q[2] / A)]), C.teal, 2.2);
-        if (started) { const tO = (Math.floor(T * f - 0.25) + 0.25) / f, tP = tO + xP / v; if (tO > ta && tP < tb) { g.arrow(Q.X(tO), Q.Y(1.12), Q.X(tP), Q.Y(1.12), C.gold, 1.6, 7); g.font(11, 700); g.text('delay x/v', Q.X(tP) + 6, Q.Y(1.12) + 4, C.gold); } } });
+        if (started) { const tO = (Math.floor(st.T * f - 0.25) + 0.25) / f, tP = tO + xP / v; if (tO > ta && tP < tb) { g.arrow(Q.X(tO), Q.Y(1.12), Q.X(tP), Q.Y(1.12), C.gold, 1.6, 7); g.font(11, 700); g.text('delay x/v', Q.X(tP) + 6, Q.Y(1.12) + 4, C.gold); } } });
       return [['Frequency f = v/λ', fmt(f, 3) + ' Hz'], ['Delay of P, x/v', fmt(xP / v, 2) + ' s'], ['Phase lag φ = 2πx/λ', fmt(k * xP, 3) + ' rad (' + (k * xP * 180 / Math.PI).toFixed(0) + '°)']];
     },
   });
