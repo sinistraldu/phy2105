@@ -1956,8 +1956,8 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
   }
   def('pw_springs', {
     title: 'Step 2 with springs. Every mass copies O, a little later',
-    aspect: 0.86,
-    caption: 'A row of identical masses hangs on identical springs, 1 cm apart, joined so that each one pushes its neighbour. Press Reset and only O (red) is set moving. The disturbance passes from mass to mass at speed v, so each mass starts a little later than the one before it. P (green) starts a time x/v after O and then does exactly what O does, always behind. The dials show where each mass is in its cycle (its phase). The gap between the red and green hands is the phase lag φ = 2πx/λ. Put P one whole wavelength away and the hands line up again, put it half a wavelength away and they point opposite ways.',
+    aspect: 0.78,
+    caption: 'A row of identical masses hangs on identical springs, 1 cm apart, joined so that each one pushes its neighbour. Press Reset and only O (red) is set moving. The disturbance passes from mass to mass at speed v, so each mass starts a little later than the one before it. P (green) starts a time x/v after O and then does exactly what O does, always behind. In the graph the green curve is the red curve shifted by the delay x/v, which is a phase lag φ = 2πx/λ. Put P one whole wavelength away and the two curves lie on top of each other again, put it half a wavelength away and they move opposite ways.',
     controls: [
       { k: 'x', l: 'Distance of P from O, x', min: 1, max: 12, step: 1, v: 3, u: 'cm', d: 0 },
       { k: 'lam', l: 'Wavelength λ', min: 2, max: 12, step: 0.5, v: 4, u: 'cm', d: 1 },
@@ -1986,27 +1986,20 @@ window.QA_LOAD = function () { var onAsk = (location.hash || '') === '#ask', own
       g.font(12, 700); g.text('x = ' + Math.round(p.x) + ' cm', (Xp(0) + Xp(Math.round(p.x))) / 2, rest + 78, ink, 'center');
       // ---- phase dials ----
       const xP = Math.round(p.x), started = T >= xP / v, aO = w * T - Math.PI / 2 + Math.PI / 2, aP = w * (T - xP / v);
-      const dy = rest + 150, r = 44;
-      dial(g, L + 50, dy, r, [[aO, C.red]], 'phase of O');
-      dial(g, L + 170, dy, r, started ? [[aP, C.teal]] : [], started ? 'phase of P' : 'P not started');
-      dial(g, L + 290, dy, r, started ? [[aO, C.red], [aP, C.teal]] : [[aO, C.red]], 'both together');
-      if (started) { // arc for the lag
-        const cx = L + 290, cy = dy; let a0 = aP, a1 = aO; let d = ((a1 - a0) % TAU + TAU) % TAU; const ctx = g.ctx;
-        ctx.save(); ctx.strokeStyle = C.gold; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, r * 0.45, -a0, -(a0 + d), true); ctx.stroke(); ctx.restore();
-      }
+      const dy = rest + 140, r = 0;
       const phi = (k * xP) % TAU;
       g.font(12.5, 700);
-      const bx = L + 360, tx = [
+      const bx = L, tx = [
         ['Wave reaches P after x/v = ' + (xP / v).toFixed(2) + ' s', ink],
         [started ? 'P started, it now copies O' : 'P waits at rest…', started ? C.teal : C.gold],
         ['Lag φ = 2πx/λ = ' + (k * xP).toFixed(2) + ' rad', C.gold],
         ['     = ' + (k * xP * 180 / Math.PI).toFixed(0) + '°  (' + (k * xP / TAU).toFixed(2) + ' of a cycle)', C.gold],
         [Math.abs(phi) < 0.05 || Math.abs(phi - TAU) < 0.05 ? 'x = whole λ, P is IN step with O' : Math.abs(phi - Math.PI) < 0.05 ? 'x = λ/2, P is OPPOSITE to O' : '', ink],
       ];
-      tx.forEach((l, i) => g.text(l[0], bx, dy - 34 + i * 20, l[1]));
+      tx.forEach((l, i) => g.text(l[0], bx + (i < 2 ? 0 : 330), dy - 30 + (i % 2) * 20 + (i === 4 ? 40 : 0) - (i === 4 ? 20 : 0), l[1]));
       // ---- time graph ----
       if (!st.h) st.h = []; if (dt > 0) { st.h.push([T, y(0), y(xP)]); if (st.h.length > 800) st.h.shift(); }
-      const gy = dy + r + 34, tb = Math.max(4 / f, T), ta = Math.max(0, tb - 4 / f);
+      const gy = dy + 34, tb = Math.max(4 / f, T), ta = Math.max(0, tb - 4 / f);
       const Q = g.panel(L, gy, W - L - 30, H - gy - 24, ta, tb, -1.3, 1.3);
       Q.frame('time t (s) →', 'O (red) and P (green)', { nx: 4, ny: 2 });
       Q.clip(() => { g.line(st.h.map(q => [Q.X(q[0]), Q.Y(q[1] / A)]), C.red, 2.2); g.line(st.h.map(q => [Q.X(q[0]), Q.Y(q[2] / A)]), C.teal, 2.2);
